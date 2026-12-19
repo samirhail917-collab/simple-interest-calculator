@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Interest Calculator</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#17233b}main{max-width:720px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}label{display:block;margin:14px 0 6px;font-weight:650}input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b8c4d6;border-radius:9px}button{margin-top:18px;padding:12px 18px;border:0;border-radius:9px;background:#1456c8;color:#fff;font-weight:700;cursor:pointer}#out{margin-top:20px;padding:16px;background:#eaf1ff;border-radius:10px;line-height:1.7}.note{color:#52627c}</style>
+</head>
+<body><main>
+<h1>Simple Interest Calculator</h1>
+<p>Calculate simple interest and the final amount from principal, annual rate and time in years.</p>
+<label>Principal <input id="p" type="number" step="any" value="1000"></label>
+<label>Annual rate (%) <input id="r" type="number" step="any" value="5"></label>
+<label>Time (years) <input id="t" type="number" step="any" value="3"></label>
+<button id="go">Calculate</button>
+<div id="out" aria-live="polite"></div>
+<p class="note">Simple interest = principal × rate ÷ 100 × time</p>
+</main>
+<script>
+const v=id=>parseFloat(document.getElementById(id).value);
+document.getElementById('go').onclick=()=>{const p=v('p'),r=v('r'),t=v('t');if([p,r,t].some(isNaN)||p<0||r<0||t<0){document.getElementById('out').textContent='Enter non-negative numbers.';return;}const i=p*r/100*t;document.getElementById('out').innerHTML=`Interest = <strong>${i.toFixed(2)}</strong><br>Final amount = <strong>${(p+i).toFixed(2)}</strong>`;};
+document.getElementById('go').click();
+</script></body></html>
